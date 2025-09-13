@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documents</title>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+    <nav>
+        <div class="random-block">
+            <div class="back-icon hidden" onclick="lord_first_page()">
+                <i class="fa-solid fa-arrow-left"></i>
+            </div>
+        </div>
+    
+        <div class="setting-icon" onclick="lord_setting_page()" style="display: block !important; visibility: visible !important; opacity: 1 !important;">
+            <i class="fa-solid fa-gear fa-xl"></i>
+        </div>
+    </nav>
+
+    
+    <div class="header-page__Auto-Mode">
+            Start
+    </div>
+
+
+
+
+    <main class="main-page hidden">
+
+
+        <div class="code_name"></div>
+        <div class="form_name"></div>
+        <div class="pre_code_name"></div>
+        <div class="pre_form_name"></div>
+        
+        <!-- 박자 시각화 점들 -->
+        <div class="beat-indicator">
+            <div class="beat-dot" data-beat="1"></div>
+            <div class="beat-dot" data-beat="2"></div>
+            <div class="beat-dot" data-beat="3"></div>
+            <div class="beat-dot" data-beat="4"></div>
+        </div>
+        
+        Select Voice: 
+        <select id='voiceList'></select> <br><br>
+        <input id='txtInput' /> <br><br>    
+        <button id='btnSpeak' class="hidden">Speak!</button>
+
+        <div class="setting-row">
+            <label class="setting-label">Tempo</label>
+            <div class="slider-container">
+                <input type="range" id="tempo-slider" min="1" max="220" value="80" class="slider">
+                <div class="slider-value">Beats per minute: <span id="tempo-value">80</span></div>
+            </div>
+        </div>
+        
+    </main>
+
+
+
+    <div class="settings-page hidden">
+
+
+
+            <div class="settings-page__title">
+                Settings
+            </div>
+            
+
+            <div class="settings-page__container__group">
+                <span class="settings-page__container_title">Notes</span>
+                <div class="settings-page__container">
+                
+                <div class="settings-page__container-codes activee">C</div>
+                <div class="settings-page__container-codes activee">Db</div>
+                <div class="settings-page__container-codes activee">D</div>
+                <div class="settings-page__container-codes activee">Eb</div>
+                <div class="settings-page__container-codes activee">E</div>
+                <div class="settings-page__container-codes activee">F</div>
+                <div class="settings-page__container-codes activee">Gb</div>
+                <div class="settings-page__container-codes activee">G</div>
+                <div class="settings-page__container-codes activee">Ab</div>
+                <div class="settings-page__container-codes activee">A</div>
+                <div class="settings-page__container-codes activee">Bb</div>
+                <div class="settings-page__container-codes activee">B</div>
+                <div class="settings-page__container-codes activee">C#</div>
+                <div class="settings-page__container-codes activee">D#</div>
+                <div class="settings-page__container-codes activee">F#</div>
+                <div class="settings-page__container-codes activee">G#</div>
+                <div class="settings-page__container-codes activee">A#</div>
+                </div>
+
+        </div>
+
+        <div class="settings-page__container__group">
+            <div class="settings-page__container__group__group">
+                <span class="settings-page__container_title">Chords</span>
+                <span class="settings-page__container_title__add-chord">add</span>
+                <span class="settings-page__container_title__remove-chord">remove</span>
+            </div>
+            <div class="settings-page__container">
+                <!-- 기본 코드들 -->
+                <div id="111" class="settings-page__container-codes activee">Maj7</div>
+                <div id="222" class="settings-page__container-codes activee">min7</div>
+                <div id="333" class="settings-page__container-codes activee">7</div>
+                
+                <!-- Beginner 코드들 -->
+                <div class="settings-page__container-codes activee">Major</div>
+                <div class="settings-page__container-codes activee">minor</div>
+                <div class="settings-page__container-codes activee">m7</div>
+                <div class="settings-page__container-codes activee">°</div>
+                <div class="settings-page__container-codes activee">+</div>
+                
+                <!-- Intermediate 코드들 -->
+                <div class="settings-page__container-codes">Maj9</div>
+                <div class="settings-page__container-codes">6</div>
+                <div class="settings-page__container-codes">m6</div>
+                <div class="settings-page__container-codes">sus2</div>
+                <div class="settings-page__container-codes">sus4</div>
+                <div class="settings-page__container-codes">9</div>
+                <div class="settings-page__container-codes">m9</div>
+                
+                <!-- Advanced 코드들 -->
+                <div class="settings-page__container-codes">7alt</div>
+                <div class="settings-page__container-codes">°7</div>
+                <div class="settings-page__container-codes">m7b5</div>
+                <div class="settings-page__container-codes">11</div>
+                <div class="settings-page__container-codes">m11</div>
+                <div class="settings-page__container-codes">13</div>
+                <div class="settings-page__container-codes">6/9</div>
+                
+                <!-- 추가 확장 코드들 -->
+                <div class="settings-page__container-codes">add9</div>
+                <div class="settings-page__container-codes">add2</div>
+                <div class="settings-page__container-codes">add11</div>
+                <div class="settings-page__container-codes">add13</div>
+                <div class="settings-page__container-codes">7#11</div>
+                <div class="settings-page__container-codes">7b9</div>
+                <div class="settings-page__container-codes">7#9</div>
+                <div class="settings-page__container-codes">7b5</div>
+                <div class="settings-page__container-codes">7#5</div>
+                <div class="settings-page__container-codes">aug7</div>
+                <div class="settings-page__container-codes">dim</div>
+                <div class="settings-page__container-codes">maj6</div>
+                <div class="settings-page__container-codes">5</div>
+                <div class="settings-page__container-codes">maj</div>
+                <div class="settings-page__container-codes">min</div>
+                <div class="settings-page__container-codes">m</div>
+                <div class="settings-page__container-codes">M</div>
+                
+                <!-- 복합 코드들 -->
+                <div class="settings-page__container-codes">maj7#11</div>
+                <div class="settings-page__container-codes">min7#5</div>
+                <div class="settings-page__container-codes">7sus4</div>
+                <div class="settings-page__container-codes">7sus2</div>
+                <div class="settings-page__container-codes">maj9#11</div>
+                <div class="settings-page__container-codes">min11</div>
+                <div class="settings-page__container-codes">m11</div>
+                <div class="settings-page__container-codes">maj11</div>
+                <div class="settings-page__container-codes">min13</div>
+                <div class="settings-page__container-codes">m13</div>
+                <div class="settings-page__container-codes">maj13</div>
+            </div>
+        </div>
+
+        <div class="settings-page__container__group">
+            <div class="settings-page__container__group__group">
+                <span class="settings-page__container_title">Forms</span>
+            </div>
+            <div class="settings-page__container">
+                
+                <div class="settings-page__container-codes activee">A form</div>
+                <div class="settings-page__container-codes activee">B form</div>
+            </div>
+            <i class="fa-solid fa-headphones-simple bell"></i>
+        </div>
+
+ 
+        </div>
+
+
+        <script src="tts.js"></script>
+        <script src="setting.js"></script>
+        <script src="https://kit.fontawesome.com/277fae2850.js" crossorigin="anonymous"></script>
+</body>
+</html>
